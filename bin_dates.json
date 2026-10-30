@@ -1,8 +1,8 @@
 {
   "next_collections": {
-    "general": "2026-10-29",
+    "general": "2026-11-12",
     "recycling": "2026-11-05",
-    "garden": "2026-10-29"
+    "garden": "2026-11-12"
   },
   "collections": [
     {
@@ -28,6 +28,14 @@
     {
       "type": "recycling",
       "date": "2026-11-05"
+    },
+    {
+      "type": "garden",
+      "date": "2026-11-12"
+    },
+    {
+      "type": "general",
+      "date": "2026-11-12"
     }
   ]
 }
