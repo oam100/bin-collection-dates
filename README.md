@@ -3,8 +3,10 @@
 Scrapes Sevenoaks District Council's "waste collection day" tool into an
 `.ics` calendar feed of bin collections (general waste, recycling, garden
 waste) that Google Calendar can subscribe to via "Add calendar > From URL".
-A GitHub Actions workflow refreshes it daily
-(`.github/workflows/update-bin-dates.yml`).
+It's refreshed daily by a cron job on the home Raspberry Pi (the `jobs`
+container, `~/bin/bins.sh`), which pushes changes here with a deploy key.
+The GitHub Actions workflow (`.github/workflows/update-bin-dates.yml`) is
+kept as a manual fallback.
 
 ## Subscribe
 
@@ -29,16 +31,15 @@ calendar; future dates are never estimated.
 
 ## Bin-night Alexa notification
 
-At 19:30 UK time the workflow refreshes the dates and, if anything is
+At 19:30 UK time the Pi job refreshes the dates and, if anything is
 collected tomorrow, `notify_bins.py` sends an Alexa notification through
 the [Notify Me](https://www.thomptronics.com/about/notify-me) skill, e.g.
 "Bin night: put the rubbish and garden waste out tonight." The Echo chimes
 and shows a yellow ring; "Alexa, what are my notifications?" reads it out.
 
-Needs the `NOTIFYME_ACCESS_CODE` repository secret (the code Notify Me
-emails you). Cron is UTC-only, so 18:30 and 19:30 UTC are both scheduled
-and the workflow keeps whichever is 19:30 in the UK that day. GitHub may
-start scheduled runs some minutes late.
+Needs the Notify Me access code (the code Notify Me emails you): on the
+Pi it's in `~/secrets/bins.env` in the `jobs` container, and the manual
+workflow reads the `NOTIFYME_ACCESS_CODE` repository secret.
 
 To test: Actions > Update bin dates > Run workflow, tick "Also send the
 bin-night notification" (only sends if tomorrow is a collection day), or
